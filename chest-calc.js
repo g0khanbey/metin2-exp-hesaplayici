@@ -62,6 +62,12 @@ function chestCounts(chest, need) {
   return out;
 }
 
+function packText(n) {
+  const packs = Math.floor(n / 200), rest = n % 200;
+  if (!packs) return `${rest} adet`;
+  return rest ? `${fmt(packs)} paket + ${rest} adet` : `${fmt(packs)} paket`;
+}
+
 function fmtWon(yang) {
   const w = yang / YANG_PER_WON;
   return w.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
@@ -100,16 +106,17 @@ function chestRender() {
   ].map(([label, n]) => {
     const cost = n * price;
     const net = cost - n * st.yang;
-    return `<tr class="${label === 'Tavsiye edilen' ? 'rec' : ''}"><td>${label}</td><td>${fmt(n)}</td>
+    return `<tr class="${label === 'Tavsiye edilen' ? 'rec' : ''}"><td>${label}</td><td>${fmt(n)}</td><td>${packText(n)}</td>
       <td>${fmt(cost)}</td><td>${fmtWon(cost)}</td>${st.yang ? `<td>${fmt(net)} (${fmtWon(net)} Won)</td>` : ''}</tr>`;
   }).join('');
 
   $('chestResult').innerHTML = `
     <p>Seviye ${cur} → ${target} için gereken EXP: <b>${fmt(need)}</b></p>
     <div class="big">${fmt(c.rec)} sandık tavsiye edilir</div>
+    <p class="pack">= <b>${packText(c.rec)}</b> (1 paket = 200 adet, toplam ${fmt(Math.ceil(c.rec / 200))} paket alman gerekir)</p>
     <p>Maliyet: ${fmt(c.rec * price)} Yang = ${fmtWon(c.rec * price)} Won</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Senaryo</th><th>Sandık</th><th>Maliyet (Yang)</th><th>Maliyet (Won)</th>${st.yang ? '<th>Net (çıkan Yang düşülmüş)</th>' : ''}</tr></thead>
+      <thead><tr><th>Senaryo</th><th>Sandık</th><th>Paket (200'lük)</th><th>Maliyet (Yang)</th><th>Maliyet (Won)</th>${st.yang ? '<th>Net (çıkan Yang düşülmüş)</th>' : ''}</tr></thead>
       <tbody>${rows}</tbody>
     </table></div>`;
 }
