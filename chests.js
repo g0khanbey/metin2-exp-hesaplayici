@@ -1,4 +1,4 @@
-// Resimler: https://assets.metin2alerts.com/items/<vnum>.png
+// Resimler: img/<vnum>.png
 // Sandıklar: drops = olası EXP çıktıları, yang = olası Yang çıktıları (oran yüzde)
 const CHESTS = [
   { id: 'bronz-okey-senlik', vnum: 50269, name: 'Bronz Okey Şenlik Kutusu',

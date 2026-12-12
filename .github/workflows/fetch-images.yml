@@ -1,0 +1,26 @@
+name: Sandık resimlerini indir
+on:
+  push:
+    paths: ['.github/workflows/fetch-images.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resimleri indir
+        run: |
+          mkdir -p img
+          for v in 50269 50277 50922 83043 50930 50011; do
+            curl -fsSL -A "Mozilla/5.0" -o "img/$v.png" "https://assets.metin2alerts.com/items/$v.png"
+            file "img/$v.png" | grep -q PNG
+          done
+          ls -la img
+      - name: Commit
+        run: |
+          git config user.name "g0khanbey"
+          git config user.email "97981071+g0khanbey@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || git commit -m "Sandık resimleri eklendi"
+          git push

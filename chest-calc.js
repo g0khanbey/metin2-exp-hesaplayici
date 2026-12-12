@@ -78,7 +78,7 @@ function chestRender() {
   const chest = selectedChest();
   $('customBox').hidden = !chest.custom;
   const img = $('chestImg');
-  if (chest.vnum) { img.src = `https://assets.metin2alerts.com/items/${chest.vnum}.png`; img.hidden = false; }
+  if (chest.vnum) { img.src = `img/${chest.vnum}.png?v=1`; img.hidden = false; }
   else { img.removeAttribute('src'); img.hidden = true; }
   $('chestName').textContent = chest.name;
   if (!chest.exp.length) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">En az bir EXP satırı gir (miktar ve şans).</p>'; return; }
