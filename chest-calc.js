@@ -5,7 +5,7 @@ const Z = { 0.5: 0, 0.9: 1.2816, 0.99: 2.3263 };
 function selectedChest() {
   const c = CHESTS.find(c => c.id === $('chest').value);
   if (!c.custom) return c;
-  const amount = Math.max(1, parseFloat($('customExp').value) || 1);
+  const amount = Math.max(1, parseNum($('customExp').value) || 1);
   const chance = Math.min(100, Math.max(0.01, parseFloat($('customChance').value) || 0.01));
   return { ...c, exp: [{ amount, chance }] };
 }
@@ -81,7 +81,7 @@ function chestRender() {
   for (let l = cur; l < target; l++) need += EXP_TABLE[l];
   need -= EXP_TABLE[cur] * pct / 100;
 
-  let price = Math.max(0, parseFloat($('price').value) || 0);
+  let price = Math.max(0, parseNum($('price').value));
   if ($('priceUnit').value === 'won') price *= YANG_PER_WON;
 
   const c = chestCounts(chest, need);
@@ -105,6 +105,35 @@ function chestRender() {
 }
 
 $('chest').innerHTML = CHESTS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-['cCurLevel', 'cCurPct', 'cTargetLevel', 'chest', 'price', 'priceUnit', 'customExp', 'customChance']
+['cCurLevel', 'cCurPct', 'cTargetLevel', 'chest', 'priceUnit', 'customChance']
   .forEach(id => $(id).addEventListener('input', chestRender));
+// Sayı kutuları: 3 hanede bir otomatik nokta (1.000.000), ondalık için virgül
+function parseNum(str) {
+  const n = parseFloat(String(str).replace(/\./g, '').replace(',', '.'));
+  return isNaN(n) ? 0 : n;
+}
+function formatNumStr(str) {
+  str = str.replace(/[^\d,]/g, '');
+  const i = str.indexOf(',');
+  let int = i >= 0 ? str.slice(0, i) : str;
+  const dec = i >= 0 ? ',' + str.slice(i + 1).replace(/,/g, '').slice(0, 4) : '';
+  int = int.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return int + dec;
+}
+function numStr(n) {
+  return n.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
+}
+function setupNumInput(el, onChange) {
+  el.addEventListener('input', () => {
+    const fromEnd = el.value.length - el.selectionStart;
+    el.value = formatNumStr(el.value);
+    const pos = Math.max(0, el.value.length - fromEnd);
+    el.setSelectionRange(pos, pos);
+    onChange && onChange();
+    chestRender();
+  });
+}
+setupNumInput($('price'), () => { $('price200').value = numStr(parseNum($('price').value) * 200); });
+setupNumInput($('price200'), () => { $('price').value = numStr(parseNum($('price200').value) / 200); });
+setupNumInput($('customExp'));
 chestRender();

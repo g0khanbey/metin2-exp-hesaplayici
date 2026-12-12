@@ -43,8 +43,12 @@
       <label>Sandık
         <select id="chest"></select>
       </label>
-      <label>Sandık birim fiyatı
-        <input type="number" id="price" min="0" step="any" value="1000000">
+      <label>Birim fiyatı (1 adet)
+        <input type="text" inputmode="decimal" class="num" id="price" value="1.000.000">
+      </label>
+      <label>200 adet fiyatı
+        <input type="text" inputmode="decimal" class="num" id="price200" value="200.000.000">
+        <small>Birini yaz, diğeri otomatik dolar</small>
       </label>
       <label>Fiyat birimi
         <select id="priceUnit"><option value="yang">Yang</option><option value="won">Won</option></select>
@@ -53,7 +57,7 @@
     </div>
     <div id="customBox" class="grid" hidden>
       <label>Özel: EXP miktarı
-        <input type="number" id="customExp" min="1" value="100000">
+        <input type="text" inputmode="numeric" class="num" id="customExp" value="100.000">
       </label>
       <label>Özel: çıkma şansı (%)
         <input type="number" id="customChance" min="0.01" max="100" step="0.01" value="10">
