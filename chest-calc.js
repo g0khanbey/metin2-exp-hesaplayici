@@ -73,10 +73,15 @@ function chestRender() {
   const pct = Math.min(100, Math.max(0, parseFloat($('curPct').value) || 0));
   const chest = selectedChest();
   $('customBox').hidden = !chest.custom;
+  const img = $('chestImg');
+  if (chest.vnum) { img.src = `https://assets.metin2alerts.com/items/${chest.vnum}.png`; img.hidden = false; }
+  else { img.removeAttribute('src'); img.hidden = true; }
+  $('chestName').textContent = chest.name;
   if (!chest.exp.length) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">En az bir EXP satırı gir (miktar ve şans).</p>'; return; }
   const totalChance = chest.exp.reduce((s, d) => s + d.chance, 0);
   if (totalChance > 100) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">Şansların toplamı %100\'ü geçemez (şu an %' + totalChance + ').</p>'; return; }
   const st = chestStats(chest);
+  $('chestSub').innerHTML = chest.vnum ? `<a href="https://metin2alerts.com/wiki/item/${chest.vnum}" target="_blank" rel="noopener">metin2alerts'te gör</a>` : '';
   $('chestInfo').innerHTML = 'EXP çıktıları: ' + chest.exp.map(d => `${fmt(d.amount)} EXP (%${d.chance})`).join(', ') +
     ` · Sandık başına ortalama <b>${fmt(st.mean)} EXP</b>` +
     (st.yang ? ` · ortalama ${fmt(st.yang)} Yang` : '');

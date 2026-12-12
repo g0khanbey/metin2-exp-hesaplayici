@@ -34,3 +34,6 @@ tr.rec td { color:var(--gold); font-weight:600; }
 button { background:#2b2118; color:var(--gold); border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; font-size:.95rem; cursor:pointer; }
 button:hover { border-color:var(--gold); }
 #addRow { margin:.2rem 0 .4rem; }
+.chest-head { display:flex; align-items:center; gap:.9rem; margin:.4rem 0 1rem; padding:.7rem; background:#171109; border:1px solid var(--line); border-radius:10px; }
+.chest-head img { width:64px; height:64px; image-rendering:pixelated; object-fit:contain; }
+.chest-name { font-size:1.1rem; font-weight:700; color:var(--gold); }
