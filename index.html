@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metin2 EXP Hesaplayıcı</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header>
@@ -47,13 +47,10 @@
         <small>1 Won = 100.000.000 Yang (100m)</small>
       </label>
     </div>
-    <div id="customBox" class="grid" hidden>
-      <label>Özel: EXP miktarı
-        <input type="text" inputmode="numeric" class="num" id="customExp" value="100.000">
-      </label>
-      <label>Özel: çıkma şansı (%)
-        <input type="number" id="customChance" min="0.01" max="100" step="0.01" value="10">
-      </label>
+    <div id="customBox" hidden>
+      <div id="customRows"></div>
+      <button type="button" id="addRow">+ EXP satırı ekle</button>
+      <small class="note">Her satır: sandıktan çıkabilecek bir EXP miktarı ve çıkma şansı. Örn. Ayışığı: 1.000 (%5), 10.000 (%5), 50.000 (%5).</small>
     </div>
     <div id="chestInfo" class="note"></div>
     <div id="chestResult" class="result"></div>
@@ -74,9 +71,9 @@
 <footer>
   EXP değerleri <a href="https://tr-wiki.metin2.gameforge.com/index.php/EXP" target="_blank" rel="noopener">resmi Metin2 TR wiki</a> tablosundan alınmıştır. Özel sunucularda değerler farklı olabilir.
 </footer>
-<script src="exp.js?v=4"></script>
-<script src="chests.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script src="chest-calc.js?v=4"></script>
+<script src="exp.js?v=5"></script>
+<script src="chests.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script src="chest-calc.js?v=5"></script>
 </body>
 </html>

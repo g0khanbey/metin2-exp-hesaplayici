@@ -5,9 +5,11 @@ const Z = { 0.5: 0, 0.9: 1.2816, 0.99: 2.3263 };
 function selectedChest() {
   const c = CHESTS.find(c => c.id === $('chest').value);
   if (!c.custom) return c;
-  const amount = Math.max(1, parseNum($('customExp').value) || 1);
-  const chance = Math.min(100, Math.max(0.01, parseFloat($('customChance').value) || 0.01));
-  return { ...c, exp: [{ amount, chance }] };
+  const exp = [...document.querySelectorAll('#customRows .crow')].map(r => ({
+    amount: Math.max(0, parseNum(r.querySelector('.cexp').value)),
+    chance: Math.min(100, Math.max(0, parseFloat(String(r.querySelector('.cchance').value).replace(',', '.')) || 0)),
+  })).filter(d => d.amount > 0 && d.chance > 0);
+  return { ...c, exp };
 }
 
 function chestStats(chest) {
@@ -71,6 +73,9 @@ function chestRender() {
   const pct = Math.min(100, Math.max(0, parseFloat($('curPct').value) || 0));
   const chest = selectedChest();
   $('customBox').hidden = !chest.custom;
+  if (!chest.exp.length) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">En az bir EXP satırı gir (miktar ve şans).</p>'; return; }
+  const totalChance = chest.exp.reduce((s, d) => s + d.chance, 0);
+  if (totalChance > 100) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">Şansların toplamı %100\'ü geçemez (şu an %' + totalChance + ').</p>'; return; }
   const st = chestStats(chest);
   $('chestInfo').innerHTML = 'EXP çıktıları: ' + chest.exp.map(d => `${fmt(d.amount)} EXP (%${d.chance})`).join(', ') +
     ` · Sandık başına ortalama <b>${fmt(st.mean)} EXP</b>` +
@@ -105,7 +110,7 @@ function chestRender() {
 }
 
 $('chest').innerHTML = CHESTS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-['curLevel', 'curPct', 'targetLevel', 'chest', 'priceUnit', 'customChance']
+['curLevel', 'curPct', 'targetLevel', 'chest', 'priceUnit']
   .forEach(id => $(id).addEventListener('input', chestRender));
 // Sayı kutuları: 3 hanede bir otomatik nokta (1.000.000), ondalık için virgül
 function parseNum(str) {
@@ -135,5 +140,17 @@ function setupNumInput(el, onChange) {
 }
 setupNumInput($('price'), () => { $('price200').value = numStr(parseNum($('price').value) * 200); });
 setupNumInput($('price200'), () => { $('price').value = numStr(parseNum($('price200').value) / 200); });
-setupNumInput($('customExp'));
+function addCustomRow(amount = '', chance = '') {
+  const row = document.createElement('div');
+  row.className = 'crow';
+  row.innerHTML = `<label>EXP miktarı<input type="text" inputmode="numeric" class="cexp" value="${amount}"></label>
+    <label>Şans (%)<input type="text" inputmode="decimal" class="cchance" value="${chance}"></label>
+    <button type="button" class="del" title="Satırı sil">✕</button>`;
+  setupNumInput(row.querySelector('.cexp'));
+  row.querySelector('.cchance').addEventListener('input', chestRender);
+  row.querySelector('.del').addEventListener('click', () => { row.parentNode.removeChild(row); chestRender(); });
+  $('customRows').appendChild(row);
+}
+$('addRow').addEventListener('click', () => { addCustomRow(); chestRender(); });
+addCustomRow('100.000', '10');
 chestRender();

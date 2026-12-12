@@ -30,3 +30,7 @@ select { background:#171109; border:1px solid var(--line); color:var(--text); pa
 #customBox { margin-top:.8rem; }
 #chestInfo { margin-top:.8rem; }
 tr.rec td { color:var(--gold); font-weight:600; }
+.crow { display:grid; grid-template-columns:1fr 1fr auto; gap:.6rem; align-items:end; margin-bottom:.6rem; }
+button { background:#2b2118; color:var(--gold); border:1px solid var(--line); border-radius:8px; padding:.6rem .9rem; font-size:.95rem; cursor:pointer; }
+button:hover { border-color:var(--gold); }
+#addRow { margin:.2rem 0 .4rem; }
