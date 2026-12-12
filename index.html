@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metin2 EXP Hesaplayıcı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Metin2 EXP Hesaplayıcı</h1>
+  <p>Hedef seviyene ne kadar EXP kaldığını ve kaç canavar veya sandık gerektiğini ve maliyetini hesapla.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Seviye hesabı</h2>
+    <div class="grid">
+      <label>Mevcut seviye
+        <input type="number" id="curLevel" min="1" max="119" value="1">
+      </label>
+      <label>Mevcut EXP (%)
+        <input type="number" id="curPct" min="0" max="100" step="0.01" value="0">
+      </label>
+      <label>Hedef seviye
+        <input type="number" id="targetLevel" min="2" max="120" value="10">
+      </label>
+    </div>
+    <div id="levelResult" class="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>Kaç canavar kesmeliyim?</h2>
+    <div class="grid">
+      <label>Canavar başına EXP
+        <input type="number" id="mobExp" min="1" value="1000">
+      </label>
+      <label>Canavar seviyesi
+        <input type="number" id="mobLevel" min="1" max="255" value="10">
+      </label>
+      <label>EXP bonusu (%)
+        <input type="number" id="bonus" min="0" value="0">
+        <small>Yüzük, iksir, etkinlik vb. toplam</small>
+      </label>
+    </div>
+    <div id="mobResult" class="result"></div>
+    <p class="note">Seviye farkı etkisi: canavar senden yüksekse EXP artar (en fazla %130), düşükse azalır (15+ seviye düşükte %1). Tek vuruşta en fazla gereken EXP'nin %20'si alınabilir.</p>
+  </section>
+
+  <section class="card">
+    <h2>Sandık hesaplayıcı</h2>
+    <div class="grid">
+      <label>Mevcut seviye
+        <input type="number" id="cCurLevel" min="1" max="119" value="90">
+      </label>
+      <label>Mevcut EXP (%)
+        <input type="number" id="cCurPct" min="0" max="100" step="0.01" value="0">
+      </label>
+      <label>Hedef seviye
+        <input type="number" id="cTargetLevel" min="2" max="120" value="91">
+      </label>
+      <label>Sandık
+        <select id="chest"></select>
+      </label>
+      <label>Sandık birim fiyatı
+        <input type="number" id="price" min="0" step="any" value="1000000">
+      </label>
+      <label>Fiyat birimi
+        <select id="priceUnit"><option value="yang">Yang</option><option value="won">Won</option></select>
+        <small>1 Won = 100.000.000 Yang (100m)</small>
+      </label>
+    </div>
+    <div id="customBox" class="grid" hidden>
+      <label>Özel: EXP miktarı
+        <input type="number" id="customExp" min="1" value="100000">
+      </label>
+      <label>Özel: çıkma şansı (%)
+        <input type="number" id="customChance" min="0.01" max="100" step="0.01" value="10">
+      </label>
+    </div>
+    <div id="chestInfo" class="note"></div>
+    <div id="chestResult" class="result"></div>
+    <p class="note">En iyi: her sandıktan en yüksek EXP çıkarsa. Ortalama: sandıkların yarısında buna yetişirsin. Tavsiye edilen: %90 ihtimalle yeter. En kötü: %99 ihtimalle yeter (şans teorik olarak daha da kötü gidebilir). Maliyet hesabına sandıktan çıkan Yang dahil değildir; net maliyet ayrıca gösterilir.</p>
+  </section>
+
+  <section class="card">
+    <h2>EXP tablosu</h2>
+    <input type="search" id="tableFilter" placeholder="Seviye ara (ör. 75)">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Seviye</th><th>Sonraki seviye için EXP</th><th>1'den itibaren toplam</th></tr></thead>
+        <tbody id="expTable"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  EXP değerleri <a href="https://tr-wiki.metin2.gameforge.com/index.php/EXP" target="_blank" rel="noopener">resmi Metin2 TR wiki</a> tablosundan alınmıştır. Özel sunucularda değerler farklı olabilir.
+</footer>
+<script src="exp.js"></script>
+<script src="chests.js"></script>
+<script src="app.js"></script>
+<script src="chest-calc.js"></script>
+</body>
+</html>

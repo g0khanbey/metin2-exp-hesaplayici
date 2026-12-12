@@ -1,0 +1,32 @@
+:root { --bg:#14100c; --card:#221a13; --gold:#d8a64a; --text:#efe4d2; --muted:#a8977f; --line:#3a2d20; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+header { text-align:center; padding:2rem 1rem 1rem; }
+h1 { color:var(--gold); margin:0 0 .3rem; letter-spacing:.5px; }
+header p { color:var(--muted); margin:0; }
+main { max-width:900px; margin:0 auto; padding:1rem; display:grid; gap:1rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.2rem; }
+h2 { margin-top:0; font-size:1.15rem; color:var(--gold); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.8rem; }
+label { display:flex; flex-direction:column; gap:.3rem; font-size:.9rem; color:var(--muted); }
+small { font-size:.75rem; }
+input { background:#171109; border:1px solid var(--line); color:var(--text); padding:.6rem; border-radius:8px; font-size:1rem; }
+input:focus { outline:2px solid var(--gold); border-color:transparent; }
+.result { margin-top:1rem; }
+.big { font-size:1.8rem; font-weight:700; color:var(--gold); }
+.result p { margin:.2rem 0 .5rem; color:var(--muted); }
+.result ul { margin:0; padding-left:1.2rem; }
+.err { color:#ff8a7a; }
+.note { font-size:.8rem; color:var(--muted); margin-bottom:0; }
+#tableFilter { width:100%; margin-bottom:.6rem; }
+.table-wrap { max-height:420px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th, td { padding:.45rem .7rem; text-align:right; border-bottom:1px solid var(--line); }
+th:first-child, td:first-child { text-align:left; }
+th { position:sticky; top:0; background:#2b2118; color:var(--gold); }
+footer { text-align:center; color:var(--muted); font-size:.8rem; padding:1.5rem 1rem 2rem; }
+a { color:var(--gold); }
+select { background:#171109; border:1px solid var(--line); color:var(--text); padding:.6rem; border-radius:8px; font-size:1rem; }
+#customBox { margin-top:.8rem; }
+#chestInfo { margin-top:.8rem; }
+tr.rec td { color:var(--gold); font-weight:600; }

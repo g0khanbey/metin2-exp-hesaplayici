@@ -1,0 +1,110 @@
+const YANG_PER_WON = 100000000;
+const PERCENTILES = { avg: 0.5, rec: 0.9, worst: 0.99 };
+const Z = { 0.5: 0, 0.9: 1.2816, 0.99: 2.3263 };
+
+function selectedChest() {
+  const c = CHESTS.find(c => c.id === $('chest').value);
+  if (!c.custom) return c;
+  const amount = Math.max(1, parseFloat($('customExp').value) || 1);
+  const chance = Math.min(100, Math.max(0.01, parseFloat($('customChance').value) || 0.01));
+  return { ...c, exp: [{ amount, chance }] };
+}
+
+function chestStats(chest) {
+  let mean = 0, sq = 0, max = 0;
+  for (const d of chest.exp) {
+    const p = d.chance / 100;
+    mean += p * d.amount;
+    sq += p * d.amount * d.amount;
+    max = Math.max(max, d.amount);
+  }
+  const yang = chest.yang.reduce((s, d) => s + d.chance / 100 * d.amount, 0);
+  return { mean, sd: Math.sqrt(sq - mean * mean), max, yang };
+}
+
+// Bir sandık açar, çıkan EXP'yi döndürür
+function rollChest(chest) {
+  let r = Math.random() * 100;
+  for (const d of chest.exp) {
+    if (r < d.chance) return d.amount;
+    r -= d.chance;
+  }
+  return 0;
+}
+
+// Hedef EXP'ye ulaşmak için gereken sandık sayısının yüzdelikleri
+function chestCounts(chest, need) {
+  const st = chestStats(chest);
+  const best = Math.ceil(need / st.max);
+  const expected = need / st.mean;
+  const out = { best, st };
+  if (expected <= 3000) {
+    // Küçük sayılarda simülasyon (daha doğru)
+    const SIMS = 4000, counts = new Array(SIMS);
+    for (let i = 0; i < SIMS; i++) {
+      let got = 0, n = 0;
+      while (got < need) { got += rollChest(chest); n++; }
+      counts[i] = n;
+    }
+    counts.sort((a, b) => a - b);
+    for (const [k, q] of Object.entries(PERCENTILES)) out[k] = counts[Math.min(SIMS - 1, Math.floor(q * SIMS))];
+  } else {
+    // Büyük sayılarda normal yaklaşım: N*mu - z*sd*sqrt(N) >= need
+    for (const [k, q] of Object.entries(PERCENTILES)) {
+      const z = Z[q], mu = st.mean, sd = st.sd;
+      const x = (z * sd + Math.sqrt(z * z * sd * sd + 4 * mu * need)) / (2 * mu);
+      out[k] = Math.ceil(x * x);
+    }
+  }
+  out.best = Math.min(out.best, out.avg);
+  return out;
+}
+
+function fmtWon(yang) {
+  const w = yang / YANG_PER_WON;
+  return w.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+}
+
+function chestRender() {
+  const cur = clampInt($('cCurLevel').value, 1, MAX_LEVEL - 1);
+  const target = clampInt($('cTargetLevel').value, 2, MAX_LEVEL);
+  const pct = Math.min(100, Math.max(0, parseFloat($('cCurPct').value) || 0));
+  const chest = selectedChest();
+  $('customBox').hidden = !chest.custom;
+  const st = chestStats(chest);
+  $('chestInfo').innerHTML = 'EXP çıktıları: ' + chest.exp.map(d => `${fmt(d.amount)} EXP (%${d.chance})`).join(', ') +
+    ` · Sandık başına ortalama <b>${fmt(st.mean)} EXP</b>` +
+    (st.yang ? ` · ortalama ${fmt(st.yang)} Yang` : '');
+
+  if (target <= cur) { $('chestResult').innerHTML = '<p class="err">Hedef seviye mevcut seviyeden büyük olmalı.</p>'; return; }
+  let need = 0;
+  for (let l = cur; l < target; l++) need += EXP_TABLE[l];
+  need -= EXP_TABLE[cur] * pct / 100;
+
+  let price = Math.max(0, parseFloat($('price').value) || 0);
+  if ($('priceUnit').value === 'won') price *= YANG_PER_WON;
+
+  const c = chestCounts(chest, need);
+  const rows = [
+    ['En iyi', c.best], ['Ortalama', c.avg], ['Tavsiye edilen', c.rec], ['En kötü', c.worst],
+  ].map(([label, n]) => {
+    const cost = n * price;
+    const net = cost - n * st.yang;
+    return `<tr class="${label === 'Tavsiye edilen' ? 'rec' : ''}"><td>${label}</td><td>${fmt(n)}</td>
+      <td>${fmt(cost)}</td><td>${fmtWon(cost)}</td>${st.yang ? `<td>${fmt(net)} (${fmtWon(net)} Won)</td>` : ''}</tr>`;
+  }).join('');
+
+  $('chestResult').innerHTML = `
+    <p>Seviye ${cur} → ${target} için gereken EXP: <b>${fmt(need)}</b></p>
+    <div class="big">${fmt(c.rec)} sandık tavsiye edilir</div>
+    <p>Maliyet: ${fmt(c.rec * price)} Yang = ${fmtWon(c.rec * price)} Won</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Senaryo</th><th>Sandık</th><th>Maliyet (Yang)</th><th>Maliyet (Won)</th>${st.yang ? '<th>Net (çıkan Yang düşülmüş)</th>' : ''}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+$('chest').innerHTML = CHESTS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+['cCurLevel', 'cCurPct', 'cTargetLevel', 'chest', 'price', 'priceUnit', 'customExp', 'customChance']
+  .forEach(id => $(id).addEventListener('input', chestRender));
+chestRender();
