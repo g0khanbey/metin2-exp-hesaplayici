@@ -15,6 +15,8 @@ const CHESTS = [
     exp: [{ amount: 1000, chance: 5 }, { amount: 10000, chance: 5 }, { amount: 50000, chance: 5 }], yang: [] },
   { id: 'gumus-define', vnum: 50007, name: 'Gümüş Define Sandığı',
     exp: [{ amount: 5000, chance: 7.9 }, { amount: 10000, chance: 7.9 }, { amount: 15000, chance: 7.9 }, { amount: 20000, chance: 7.9 }], yang: [] },
+  { id: 'altin-define', vnum: 50006, name: 'Altın Define Sandığı',
+    exp: [{ amount: 10000, chance: 3.8 }, { amount: 20000, chance: 3.8 }, { amount: 40000, chance: 3.8 }, { amount: 50000, chance: 3.8 }], yang: [] },
   { id: 'ozel', name: 'Özel sandık (kendin gir)', custom: true,
     exp: [{ amount: 100000, chance: 10 }], yang: [] },
 ];
