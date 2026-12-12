@@ -85,7 +85,6 @@ function chestRender() {
   const totalChance = chest.exp.reduce((s, d) => s + d.chance, 0);
   if (totalChance > 100) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">Şansların toplamı %100\'ü geçemez (şu an %' + totalChance + ').</p>'; return; }
   const st = chestStats(chest);
-  $('chestSub').innerHTML = chest.vnum ? `<a href="https://metin2alerts.com/wiki/item/${chest.vnum}" target="_blank" rel="noopener">metin2alerts'te gör</a>` : '';
   $('chestInfo').innerHTML = 'EXP çıktıları: ' + chest.exp.map(d => `${fmt(d.amount)} EXP (%${d.chance})`).join(', ') +
     ` · Sandık başına ortalama <b>${fmt(st.mean)} EXP</b>` +
     (st.yang ? ` · ortalama ${fmt(st.yang)} Yang` : '');
