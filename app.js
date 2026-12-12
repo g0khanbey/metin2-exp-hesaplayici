@@ -23,7 +23,6 @@ function render() {
   const r = remainingExp();
   if (r.error) {
     $('levelResult').innerHTML = `<p class="err">${r.error}</p>`;
-    $('mobResult').innerHTML = '';
     return;
   }
   $('levelResult').innerHTML = `
@@ -34,23 +33,6 @@ function render() {
       <li>Seviye ${r.cur} için gereken EXP: <b>${fmt(EXP_TABLE[r.cur])}</b> (her %1 = ${fmt(EXP_TABLE[r.cur] / 100)})</li>
     </ul>`;
 
-  const mobExp = parseFloat($('mobExp').value) || 0;
-  const mobLevel = clampInt($('mobLevel').value, 1, 255);
-  const bonus = Math.max(0, parseFloat($('bonus').value) || 0);
-  if (mobExp <= 0) { $('mobResult').innerHTML = ''; return; }
-  const diff = mobLevel - r.cur;
-  const diffPct = levelDiffPercent(diff);
-  const perKill = mobExp * diffPct / 100 * (1 + bonus / 100);
-  const kills = Math.ceil(r.total / perKill);
-  const killsNext = Math.ceil(r.needThis / perKill);
-  $('mobResult').innerHTML = `
-    <div class="big">${fmt(kills)} canavar</div>
-    <p>Seviye ${r.target}'e ulaşmak için (yaklaşık)</p>
-    <ul>
-      <li>Seviye farkı: ${diff > 0 ? '+' : ''}${diff} → %${diffPct} EXP</li>
-      <li>Canavar başına gelen EXP: <b>${fmt(perKill)}</b></li>
-      <li>Bir sonraki seviye için: <b>${fmt(killsNext)}</b> canavar</li>
-    </ul>`;
 }
 
 function buildTable() {
@@ -71,7 +53,7 @@ $('tableFilter').addEventListener('input', e => {
   });
 });
 
-['curLevel', 'curPct', 'targetLevel', 'mobExp', 'mobLevel', 'bonus']
+['curLevel', 'curPct', 'targetLevel']
   .forEach(id => $(id).addEventListener('input', render));
 
 buildTable();

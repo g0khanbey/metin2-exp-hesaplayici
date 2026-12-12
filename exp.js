@@ -15,11 +15,3 @@ const EXP_TABLE = [0,
 ];
 const MAX_LEVEL = 120;
 
-// Canavar seviyesi - oyuncu seviyesi farkına göre alınan EXP yüzdesi
-function levelDiffPercent(diff) {
-  if (diff >= 15) return 130;
-  if (diff >= 1) return 100 + diff * 2;
-  if (diff >= -1) return 100;
-  const below = {"-2":98,"-3":96,"-4":94,"-5":92,"-6":90,"-7":85,"-8":80,"-9":70,"-10":50,"-11":30,"-12":20,"-13":10,"-14":5};
-  return below[diff] ?? 1;
-}

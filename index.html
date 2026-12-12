@@ -9,7 +9,7 @@
 <body>
 <header>
   <h1>Metin2 EXP Hesaplayıcı</h1>
-  <p>Hedef seviyene ne kadar EXP kaldığını ve kaç canavar veya sandık gerektiğini ve maliyetini hesapla.</p>
+  <p>Hedef seviyene ne kadar EXP kaldığını ve kaç sandık gerektiğini ve maliyetini hesapla.</p>
 </header>
 <main>
   <section class="card">
@@ -26,24 +26,6 @@
       </label>
     </div>
     <div id="levelResult" class="result"></div>
-  </section>
-
-  <section class="card">
-    <h2>Kaç canavar kesmeliyim?</h2>
-    <div class="grid">
-      <label>Canavar başına EXP
-        <input type="number" id="mobExp" min="1" value="1000">
-      </label>
-      <label>Canavar seviyesi
-        <input type="number" id="mobLevel" min="1" max="255" value="10">
-      </label>
-      <label>EXP bonusu (%)
-        <input type="number" id="bonus" min="0" value="0">
-        <small>Yüzük, iksir, etkinlik vb. toplam</small>
-      </label>
-    </div>
-    <div id="mobResult" class="result"></div>
-    <p class="note">Seviye farkı etkisi: canavar senden yüksekse EXP artar (en fazla %130), düşükse azalır (15+ seviye düşükte %1). Tek vuruşta en fazla gereken EXP'nin %20'si alınabilir.</p>
   </section>
 
   <section class="card">
