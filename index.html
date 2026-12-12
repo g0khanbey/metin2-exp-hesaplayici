@@ -13,7 +13,7 @@
 </header>
 <main>
   <section class="card">
-    <h2>Seviye hesabı</h2>
+    <h2>Seviye bilgileri</h2>
     <div class="grid">
       <label>Mevcut seviye
         <input type="number" id="curLevel" min="1" max="119" value="1">
@@ -30,16 +30,8 @@
 
   <section class="card">
     <h2>Sandık hesaplayıcı</h2>
+    <p class="note">Yukarıdaki mevcut ve hedef seviyeye göre hesaplanır.</p>
     <div class="grid">
-      <label>Mevcut seviye
-        <input type="number" id="cCurLevel" min="1" max="119" value="90">
-      </label>
-      <label>Mevcut EXP (%)
-        <input type="number" id="cCurPct" min="0" max="100" step="0.01" value="0">
-      </label>
-      <label>Hedef seviye
-        <input type="number" id="cTargetLevel" min="2" max="120" value="91">
-      </label>
       <label>Sandık
         <select id="chest"></select>
       </label>

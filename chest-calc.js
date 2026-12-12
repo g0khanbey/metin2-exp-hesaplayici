@@ -66,9 +66,9 @@ function fmtWon(yang) {
 }
 
 function chestRender() {
-  const cur = clampInt($('cCurLevel').value, 1, MAX_LEVEL - 1);
-  const target = clampInt($('cTargetLevel').value, 2, MAX_LEVEL);
-  const pct = Math.min(100, Math.max(0, parseFloat($('cCurPct').value) || 0));
+  const cur = clampInt($('curLevel').value, 1, MAX_LEVEL - 1);
+  const target = clampInt($('targetLevel').value, 2, MAX_LEVEL);
+  const pct = Math.min(100, Math.max(0, parseFloat($('curPct').value) || 0));
   const chest = selectedChest();
   $('customBox').hidden = !chest.custom;
   const st = chestStats(chest);
@@ -105,7 +105,7 @@ function chestRender() {
 }
 
 $('chest').innerHTML = CHESTS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-['cCurLevel', 'cCurPct', 'cTargetLevel', 'chest', 'priceUnit', 'customChance']
+['curLevel', 'curPct', 'targetLevel', 'chest', 'priceUnit', 'customChance']
   .forEach(id => $(id).addEventListener('input', chestRender));
 // Sayı kutuları: 3 hanede bir otomatik nokta (1.000.000), ondalık için virgül
 function parseNum(str) {
