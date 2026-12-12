@@ -1,3 +1,4 @@
+const LOCAL_IMGS = [50269, 50011, 50930, 83043, 50922];
 const YANG_PER_WON = 100000000;
 const PERCENTILES = { avg: 0.5, rec: 0.9, worst: 0.99 };
 const Z = { 0.5: 0, 0.9: 1.2816, 0.99: 2.3263 };
@@ -78,7 +79,7 @@ function chestRender() {
   const chest = selectedChest();
   $('customBox').hidden = !chest.custom;
   const img = $('chestImg');
-  if (chest.vnum) { img.src = `https://assets.metin2alerts.com/items/${chest.vnum}.png`; img.hidden = false; }
+  if (chest.vnum) { img.src = LOCAL_IMGS.includes(chest.vnum) ? `img/${chest.vnum}.png` : `https://assets.metin2alerts.com/items/${chest.vnum}.png`; img.hidden = false; }
   else { img.removeAttribute('src'); img.hidden = true; }
   $('chestName').textContent = chest.name;
   if (!chest.exp.length) { $('chestInfo').innerHTML = ''; $('chestResult').innerHTML = '<p class="err">En az bir EXP satırı gir (miktar ve şans).</p>'; return; }
