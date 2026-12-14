@@ -1,4 +1,4 @@
-// Seviye N'den N+1'e geçmek için gereken EXP (kaynak: tr-wiki.metin2.gameforge.com/index.php/EXP)
+// Seviye N'den N+1'e geçmek için gereken EXP
 const EXP_TABLE = [0,
 300,800,1500,2500,4300,7200,11000,17000,24000,33000,
 43000,58000,76000,100000,130000,169000,219000,283000,365000,472000,
