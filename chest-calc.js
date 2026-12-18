@@ -105,15 +105,16 @@ function chestRender() {
     const cost = n * price;
     const net = cost - n * st.yang;
     return `<tr class="${label === 'Tavsiye edilen' ? 'rec' : ''}"><td>${label}</td><td>${fmt(n)} (${packText(n)})</td>
-      <td>${fmt(cost)}</td><td>${fmtWon(cost)}</td>${st.yang ? `<td>${fmt(net)} (${fmtWon(net)} Won)</td>` : ''}</tr>`;
+      <td>${fmt(cost)}</td><td>${fmtWon(cost)}</td>${st.yang ? `<td>${fmt(n * st.yang)} (${fmtWon(n * st.yang)} Won)</td><td>${fmt(net)} (${fmtWon(net)} Won)</td>` : ''}</tr>`;
   }).join('');
 
   $('chestResult').innerHTML = `
     <p>Seviye ${cur} → ${target} için gereken EXP: <b>${fmt(need)}</b></p>
     <div class="big">${fmt(c.rec)} sandık (${packText(c.rec)}) tavsiye edilir</div>
     <p>Maliyet: ${fmt(c.rec * price)} Yang = ${fmtWon(c.rec * price)} Won</p>
+    ${st.yang ? `<p>Sandıklardan gelecek Yang (ortalama): <b>${fmt(c.rec * st.yang)} Yang = ${fmtWon(c.rec * st.yang)} Won</b> · Net maliyet: ${fmt(c.rec * (price - st.yang))} Yang = ${fmtWon(c.rec * (price - st.yang))} Won</p>` : ''}
     <div class="table-wrap"><table>
-      <thead><tr><th>Senaryo</th><th>Sandık (paket)</th><th>Maliyet (Yang)</th><th>Maliyet (Won)</th>${st.yang ? '<th>Net (çıkan Yang düşülmüş)</th>' : ''}</tr></thead>
+      <thead><tr><th>Senaryo</th><th>Sandık (paket)</th><th>Maliyet (Yang)</th><th>Maliyet (Won)</th>${st.yang ? '<th>Gelen Yang</th><th>Net (gelen Yang düşülmüş)</th>' : ''}</tr></thead>
       <tbody>${rows}</tbody>
     </table></div>`;
 }
